@@ -129,7 +129,9 @@ def main():
     fig.tight_layout()
     fig.subplots_adjust(bottom=0.33)
     for ext in ("png", "pdf"):
-        fig.savefig(ROOT / "figures" / f"replicate_ayar_time.{ext}", dpi=200)
+        # no creation date in the PDF, so a re-run leaves the committed file unchanged
+        fig.savefig(ROOT / "figures" / f"replicate_ayar_time.{ext}", dpi=200,
+                    metadata={"CreationDate": None} if ext == "pdf" else None)
 
 if __name__ == "__main__":
     main()

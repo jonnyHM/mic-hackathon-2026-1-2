@@ -53,7 +53,7 @@ Why "20 %" for their approach, when the paper says 30-63 %: the authors released
 - SICM only: the provided data contain no scanning transmission electron microscopy (STEM) images, so the STEM part of the challenge (lattice-preserving fill) is not addressed.
 
 ## Run it on your own computer
-Tested from a clean clone on Linux (Python 3.13, 4 CPU cores, 15 GB memory (RAM), no graphics processing unit (GPU)) on 17 Dec 2026. No GPU is needed. RAM: 4 GB is enough. Disk: about 30 MB for the repository (re-running all experiments writes several hundred MB of arrays to `results/`); the Python packages take about 6.5 GB on Linux because pip's default PyTorch includes GPU libraries (much less on Windows and macOS). The data and all trained models are in the repository, so nothing else is downloaded. Data: the challenge dataset `data/Images.zip` (590 SICM frames from the organisers' challenge 1.2 starter kit, KalininGroup/2026_ML_for_Microscopy; published by Ayar, Penedo, Shi, Drake and Fantner as "SICM images dataset", Zenodo record 24306933, CC BY-SA 4.0, https://zenodo.org/records/24306933; redistributed here unchanged under that licence).
+Tested from a clean clone on Linux (Python 3.13, 4 CPU cores, 15 GB memory (RAM), no graphics processing unit (GPU)) on 17 Dec 2026. No GPU is needed. RAM: 4 GB is enough. Disk: about 70 MB for the checked-out repository (44 MB of it is the bundled dataset) (re-running all experiments writes several hundred MB of arrays to `results/`); the Python packages take about 6.5 GB on Linux because pip's default PyTorch includes GPU libraries (much less on Windows and macOS). The data and all trained models are in the repository, so nothing else is downloaded. Data: the challenge dataset `data/Images.zip` (590 SICM frames from the organisers' challenge 1.2 starter kit, KalininGroup/2026_ML_for_Microscopy; published by Ayar, Penedo, Shi, Drake and Fantner as "SICM images dataset", Zenodo record 24306933, CC BY-SA 4.0, https://zenodo.org/records/24306933; redistributed here unchanged under that licence).
 
 **1. Set up** (about 1 min plus downloads)
 ```bash
@@ -69,7 +69,7 @@ Python 3.12 or 3.13 (the versions in `requirements.txt` were tested with 3.13).
 ```bash
 python scripts/analyse_ayar_time.py
 ```
-Expected: it prints the scan time saved per method and travel time (e.g. `ours` 0.775 at 0.05 on the 2020 test set, `unet_lines` 0.200) and redraws `figures/replicate_ayar_time.png`.
+Expected: it prints the scan time saved per method and travel time (e.g. `ours` 0.775 at 0.05 on the 2020 test set, `unet_lines` 0.200) and redraws `figures/replicate_ayar_time.png` and `.pdf`. On another operating system or font setup the PNG can differ by a few bytes, so `git status` may show it as changed.
 
 **3. Re-run the experiments**
 ```bash
@@ -79,7 +79,7 @@ python scripts/replicate_ayar_time.py --set heldout2022  # headline sweep (scan 
 python scripts/analyse_ayar_metrics.py                   # same with SSIM and correlation
 python scripts/analyse_hop_rate.py                       # distortion x hop rate table (needs replicate_ayar_distortion.py)
 ```
-`run_baselines.py` prints one line per method with its mean PSNR (in our clean run: biharmonic 36.84 dB, our fusion 37.47 dB) and writes `results/baselines/`.
+`run_baselines.py` prints a table per damage setting and writes `results/baselines/`; `results/baselines/summary.csv` holds the PSNR per setting, and its mean over the 7 settings is biharmonic 36.84 dB, our fusion 37.47 dB in our clean run.
 Everything needed is in the repo: the challenge dataset `data/Images.zip` (590 SICM frames from the organisers' challenge 1.2 starter kit, KalininGroup/2026_ML_for_Microscopy; published by Ayar, Penedo, Shi, Drake and Fantner as "SICM images dataset", Zenodo record 24306933, CC BY-SA 4.0, https://zenodo.org/records/24306933; redistributed here unchanged under that licence), the trained U-Net (`results/unet/unet.pt`), and the trained drift model, fusion calibration and sampling policy (`models/ayar_*.pkl`, loaded by the scripts; delete them to retrain in about 1 min).
 The commands for every other result are in [docs/DETAILS.md](docs/DETAILS.md#how-to-run-and-reproduce).
 
