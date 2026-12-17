@@ -44,5 +44,3 @@ data/Images
 results/**/*.npy
 results/**/*.png
 
-data/Images.zip
-demo/data.json

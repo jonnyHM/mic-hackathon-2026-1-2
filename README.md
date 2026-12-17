@@ -1,6 +1,6 @@
 # PASS (Predict-And-Scan SICM): scan where it moves, uncertainty-driven sparse scanning for live-cell SICM
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonnyHM/mic-hackathon-2026-1-2/blob/main/notebooks/quickstart.ipynb) Quick start: `notebooks/quickstart.ipynb` runs in a few minutes with the bundled trained models and the challenge's `Images.zip`, which you upload when asked (about 1 min of compute), and compares both approaches on an unseen sequence. To run it on your own computer instead: [setup and commands](#run-it-on-your-own-computer).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonnyHM/mic-hackathon-2026-1-2/blob/main/notebooks/quickstart.ipynb) Quick start: `notebooks/quickstart.ipynb` runs in a few minutes on the bundled data and trained models (about 1 min of compute after the clone), and compares both approaches on an unseen sequence. To run it on your own computer instead: [setup and commands](#run-it-on-your-own-computer).
 
 Machine Learning for Microscopy Hackathon 3 (2026), challenge **1.2 Fill the Gaps** (numbered 1.2 on the official challenge board; the starter kit's `PROBLEM.md` calls it 1.3). Solo entry by Jonathan Hadji-Minaglou, Luxembourg Institute of Science and Technology (LIST). Full details, every experiment and all caveats: [docs/DETAILS.md](docs/DETAILS.md).
 
@@ -53,7 +53,7 @@ Why "20 %" for their approach, when the paper says 30-63 %: the authors released
 - SICM only: the provided data contain no scanning transmission electron microscopy (STEM) images, so the STEM part of the challenge (lattice-preserving fill) is not addressed.
 
 ## Run it on your own computer
-Tested from a clean clone on Linux (Python 3.13, 4 CPU cores, 15 GB memory (RAM), no graphics processing unit (GPU)) on 17 Dec 2026. No GPU is needed. RAM: 4 GB is enough. Disk: about 0.9 GB for the repository with results; the Python packages take about 6.5 GB on Linux because pip's default PyTorch includes GPU libraries (much less on Windows and macOS). All trained models are in the repository. The data are not: put the challenge dataset `Images.zip` (590 SICM frames, handed out by the organisers; it is not in this repository because no licence is stated for it) at `data/Images.zip`.
+Tested from a clean clone on Linux (Python 3.13, 4 CPU cores, 15 GB memory (RAM), no graphics processing unit (GPU)) on 17 Dec 2026. No GPU is needed. RAM: 4 GB is enough. Disk: about 30 MB for the repository (re-running all experiments writes several hundred MB of arrays to `results/`); the Python packages take about 6.5 GB on Linux because pip's default PyTorch includes GPU libraries (much less on Windows and macOS). The data and all trained models are in the repository, so nothing else is downloaded. Data: the challenge dataset `data/Images.zip` (590 SICM frames from the organisers' challenge 1.2 starter kit, KalininGroup/2026_ML_for_Microscopy; published by Ayar, Penedo, Shi, Drake and Fantner as "SICM images dataset", Zenodo record 24306933, CC BY-SA 4.0, https://zenodo.org/records/24306933; redistributed here unchanged under that licence).
 
 **1. Set up** (about 1 min plus downloads)
 ```bash
@@ -80,7 +80,7 @@ python scripts/analyse_ayar_metrics.py                   # same with SSIM and co
 python scripts/analyse_hop_rate.py                       # distortion x hop rate table (needs replicate_ayar_distortion.py)
 ```
 `run_baselines.py` prints one line per method with its mean PSNR (in our clean run: biharmonic 36.84 dB, our fusion 37.47 dB) and writes `results/baselines/`.
-Everything except the data is in the repo (data: the challenge dataset `Images.zip` (590 SICM frames, handed out by the organisers; it is not in this repository because no licence is stated for it), at `data/Images.zip`): the trained U-Net (`results/unet/unet.pt`), and the trained drift model, fusion calibration and sampling policy (`models/ayar_*.pkl`, loaded by the scripts; delete them to retrain in about 1 min).
+Everything needed is in the repo: the challenge dataset `data/Images.zip` (590 SICM frames from the organisers' challenge 1.2 starter kit, KalininGroup/2026_ML_for_Microscopy; published by Ayar, Penedo, Shi, Drake and Fantner as "SICM images dataset", Zenodo record 24306933, CC BY-SA 4.0, https://zenodo.org/records/24306933; redistributed here unchanged under that licence), the trained U-Net (`results/unet/unet.pt`), and the trained drift model, fusion calibration and sampling policy (`models/ayar_*.pkl`, loaded by the scripts; delete them to retrain in about 1 min).
 The commands for every other result are in [docs/DETAILS.md](docs/DETAILS.md#how-to-run-and-reproduce).
 
 ## Credits

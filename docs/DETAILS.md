@@ -1,7 +1,7 @@
 # PASS (Predict-And-Scan SICM): scan where it moves, uncertainty-driven sparse scanning for live-cell SICM
 
 ML for Microscopy Hackathon 3 (2026), challenge **1.2 Fill the Gaps: Probabilistic Microscopy Inpainting and Scan Prediction**. The official challenge board numbers it 1.2; the vendored starter kit (`starter_kit/PROBLEM.md`, `README.md`) calls it 1.3.
-Full technical details (the short overview is the top-level README.md). `CLAUDE.md` has the full project context for a person or an AI picking it up.
+Full technical details (the short overview is the top-level README.md).
 
 **Result in one sentence.** On held-out live-cell SICM time series, our method decides which pixels to measure in the next frame from a calibrated uncertainty map. At the quality bar of the challenge author's published method (Ayar et al. 2025), it cuts frame time by **77-79 %** once travel time and a raster-like scan path are charged, against **20 %** for their approach (random line skipping + partial-convolution U-Net) re-implemented on our data. On an 8-min frame that is about 1.8 min instead of 6.4 min.
 - The 77-79 % depends on one assumed parameter, the lateral travel time τ (assumed: 0.05 hop periods per pixel). Across a 2x range (τ = 0.02-0.1) the saving is 71-85 %. Pixel counts alone, ignoring travel, give 88-89 %.
@@ -23,7 +23,7 @@ Full technical details (the short overview is the top-level README.md). `CLAUDE.
 
 ## Challenge and data
 - **Task** (upstream: [KalininGroup/2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy), folder `1. Data Analysis & Reconstruction`, problem 1.2): fill missing scan lines or regions in scanning-probe images, give a per-pixel uncertainty, and predict which lines can be skipped in the next frame. The official mask generator `scar.py` and scorer `evaluate.py` are vendored in `starter_kit/` (MIT licence, upstream commit `bd3e3f7`).
-- **Data**: `Images.zip` (44 MB, as provided to participants; not in this repository because no licence is stated for it: put it at `data/Images.zip`). It holds 590 SICM (scanning ion-conductance microscopy) height maps of live cells, 200x300 or 256x256 px. No STEM data is included. Each file is min-max scaled on its own, so consecutive frames differ by an offset and a scale. `src/data.py` matches them back up with `affine_match` in `src/fusion.py`.
+- **Data**: `Images.zip` (44 MB, as provided to participants; published by Ayar, Penedo, Shi, Drake and Fantner as "SICM images dataset", Zenodo record 24306933, CC BY-SA 4.0, https://zenodo.org/records/24306933). It is redistributed unchanged in `data/Images.zip` under that licence (the same file the organisers' challenge 1.2 starter kit, KalininGroup/2026_ML_for_Microscopy, links to). It holds 590 SICM (scanning ion-conductance microscopy) height maps of live cells, 200x300 or 256x256 px. No STEM data is included. Each file is min-max scaled on its own, so consecutive frames differ by an offset and a scale. `src/data.py` matches them back up with `affine_match` in `src/fusion.py`.
 - **Sequences**: `src/data.py:index_dataset()` groups the files into 20 time sequences in 5 families. The main ones:
   - `sicm2020` png: 43, 21, 270 and 57 frames, 8.3 min apart;
   - `gwy3`: 80 frames;
@@ -141,7 +141,8 @@ Both K and S are assumed values; the author gave none. Settings: 6 frames per se
 
 With half or double the travel time, moderate distortion (overshoot 0.03 or offset 0.25 px) needs 17-40 % of the scan time.
 
-### A4. Other quality measures: SSIM and correlation (`scripts/analyse_ayar_metrics.py`)
+### A4. Other quality measures: SSIM and correlation
+Script: `scripts/analyse_ayar_metrics.py`.
 The challenge asks for MSE, PSNR, SSIM and correlation. Section A2 sets the quality bar by PSNR, as the paper does (MSE gives the same bar, since PSNR is a monotonic function of MSE). Here the bar is set separately for each measure: the mean value of their approach at 20 % masking. Travel τ = 0.05 (assumed). Source: `results/replicate_ayar_time/metrics.csv`.
 
 | Scan time saved at the bar (2020 / 2022) | PSNR | Pearson correlation | SSIM |
@@ -312,8 +313,7 @@ Strategy names are parsed in `scripts/run_foveated.py`. `pixels_stages_<f1>-<f2>
 
 Notebooks: `notebooks/01_data.ipynb` (data), `02_baseline.ipynb` (baselines), `03_method.ipynb` (fusion, scan planning) and `colab_train_unet.ipynb` (GPU U-Net). Open on Colab with `https://colab.research.google.com/github/jonnyHM/mic-hackathon-2026-1-2/blob/main/notebooks/<name>.ipynb`; the first cell clones the repo.
 
-**Demo**: `demo/index.html` is a self-contained page that replays line skipping vs the staged foveated scan on held-out `gwy2_s0`, with `demo/data.json`. The data file holds frames of the dataset, so it is not in this repository: build it with `python scripts/make_demo_data.py --seq gwy2_s0 --frames 12` after unpacking `Images.zip`, then open the page in a browser. It shows the four-stage version *without* the learned policy.
-**Video**: `video/explainer_scan_where_it_moves.mp4` (110 s) with narration in `video/narration.md`. It is rendered in code by `video/src/` (see `video/README.md`).
+**Demo**: `demo/index.html` is a self-contained page that replays line skipping vs the staged foveated scan on held-out `gwy2_s0`, with `demo/data.json`. Rebuild it with `python scripts/make_demo_data.py --seq gwy2_s0 --frames 12`. Serve the folder with `python -m http.server -d demo 8000` and open http://localhost:8000 (browsers block the page's `fetch` of `data.json` when the file is opened directly). It shows the four-stage version *without* the learned policy.
 
 ## Repo layout
 ```
@@ -326,10 +326,8 @@ results/      CSVs of every experiment (arrays git-ignored), unet/unet.pt (reduc
 models/       ayar_<set>.pkl: trained drift model, fusion calibrations, learned policy (pickle)
 figures/      png + pdf figures
 starter_kit/  official scar.py + evaluate.py (MIT, vendored)
-data/         put the challenge Images.zip here (not included); Images/ is unpacked here and git-ignored
+data/         Images.zip (dataset, CC BY-SA 4.0, see data/README.md); Images/ is unpacked here and git-ignored
 demo/         interactive replay page
-video/        explainer video, narration, renderer
-CLAUDE.md     full project context for resuming (people or AI)
 ```
 
 ## AI use
