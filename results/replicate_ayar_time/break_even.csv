@@ -1,0 +1,5 @@
+set,versus,their_saving,break_even_tau
+test2020,unet_lines,0.2,0.695
+test2020,staged_lines,0.446,0.33
+heldout2022,unet_lines,0.2,0.67
+heldout2022,staged_lines,0.529,0.275

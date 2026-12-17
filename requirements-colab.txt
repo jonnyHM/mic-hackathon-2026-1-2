@@ -1,0 +1,7 @@
+# Colab already ships numpy, scipy, scikit-learn, scikit-image, matplotlib and torch.
+# Reinstalling torch there costs several minutes, so only the packages Colab lacks are installed.
+tifffile==2026.12.12
+gpytorch==1.15.2
+botorch==0.18.1
+pyTEMlib==0.2026.6.0
+SciFiReaders==0.12.7

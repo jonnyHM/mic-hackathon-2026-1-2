@@ -1,0 +1,9 @@
+set,method,break_points,quality_threshold_dB,scan_time_saved_at_threshold,PSNR_at_30pct,PSNR_at_63pct
+test2020,unet_lines,"0.2, 0.7",45.96,0.2,44.15,38.76
+test2020,fusion_lines,"0.2, 0.8",45.96,0.218,44.07,38.78
+test2020,staged_lines,"0.3, 0.5",45.96,0.446,50.93,42.15
+test2020,ours,"0.2, 0.7",45.96,0.877,67.38,57.82
+heldout2022,unet_lines,"0.2, 0.8",40.88,0.2,38.35,33.76
+heldout2022,fusion_lines,"0.2, 0.8",40.88,0.237,39.27,34.11
+heldout2022,staged_lines,"0.4, 0.7",40.88,0.529,46.94,38.53
+heldout2022,ours,"0.2, 0.7",40.88,0.89,57.81,50.47

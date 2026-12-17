@@ -1,0 +1,18 @@
+# Pinned versions, checked on PyPI on 2026-12-13. Needs Python >= 3.12 (numpy 2.5.5 and scipy 1.18.1 require it).
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+scikit-image==0.26.0
+matplotlib==3.11.2
+pandas==3.1.2
+pillow==13.0.0
+tifffile==2026.12.12
+torch==2.15.0
+gpytorch==1.15.2
+botorch==0.18.1
+pyTEMlib==0.2026.6.0
+SciFiReaders==0.12.7
+# dev
+jupyter==1.1.1
+ipykernel==7.4.0
+nbstripout==0.9.2

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# Large microscopy / data formats (share via Drive/Zenodo link in README instead)
+*.dm3
+*.dm4
+*.emd
+*.h5
+*.hdf5
+*.tif
+*.tiff
+*.mrc
+*.ser
+*.npz
+*.zip
+
+# Model checkpoints and run logs
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+runs/
+wandb/
+lightning_logs/
+
+# Challenge 1.2 data and generated benchmark files
+data/Images
+results/**/*.npy
+results/**/*.png
+
+data/Images.zip
+demo/data.json
